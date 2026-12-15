@@ -697,18 +697,18 @@ f.addEventListener('submit', async e => {
   err.textContent = '';
   const likes = saved.length ? '\n\nProjects I like:\n' + saved.map(({id, note}) => `- ${pInfo(id)[2]}${note.trim() ? ': ' + note.trim() : ''}`).join('\n') : '';
   const text = `Name: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nAddress / area: ${v('addr')}\nProject: ${v('type')}\nTiming: ${v('when')}\nBudget: ${v('budget')}${likes}\n\n${v('msg')}`;
-  let sent = false;
+  let sent = false, why = '';
   if (CONFIG.formEndpoint) {
     $('likesField').value = likes.trim();
     try {
       const r = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString()});
-      sent = r.ok;
+      sent = r.ok; if (!r.ok) why = 'error ' + r.status;
     }
-    catch (x) { sent = false; }
+    catch (x) { sent = false; why = 'network: ' + (x && x.message || x); }
   }
   $('doneText').textContent = sent
     ? "Your request is on its way. We'll call you within one business day."
-    : "We couldn't send your request just now. Copy it below and send it to us by text or email.";
+    : "We couldn't send your request just now (" + why + "). Copy it below and send it to us by text or email.";
   $('summary').textContent = text;
   $('done').style.display = 'block';
   $('done').scrollIntoView({block:'nearest'});
