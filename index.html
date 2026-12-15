@@ -331,7 +331,10 @@ fieldset.ideas .hint{margin:0;color:var(--mut);font-size:15px}
 <p class="sub">Tell us about the project. We'll call within one business day to set a time to walk it, then send a line-item bid.</p>
 <div class="ways" id="ways"></div>
 </div>
-<form id="f" novalidate>
+<form id="f" name="site-visit" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="site-visit">
+<input type="hidden" name="projects_i_like" id="likesField">
+<p style="display:none"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <label>Name<input id="name" name="name" autocomplete="name" required></label>
 <label>Phone<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
 <label>Email<input id="email" name="email" type="email" autocomplete="email"></label>
@@ -696,12 +699,16 @@ f.addEventListener('submit', async e => {
   const text = `Name: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nAddress / area: ${v('addr')}\nProject: ${v('type')}\nTiming: ${v('when')}\nBudget: ${v('budget')}${likes}\n\n${v('msg')}`;
   let sent = false;
   if (CONFIG.formEndpoint) {
-    try { const r = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Accept':'application/json'}, body:(() => { const fd = new FormData(f); fd.append('projects_i_like', likes.trim()); return fd; })()}); sent = r.ok; }
+    $('likesField').value = likes.trim();
+    try {
+      const r = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString()});
+      sent = r.ok;
+    }
     catch (x) { sent = false; }
   }
   $('doneText').textContent = sent
     ? "Your request is on its way. We'll call you within one business day."
-    : "Online requests aren't connected yet. Copy your request below and send it to us by text or email.";
+    : "We couldn't send your request just now. Copy it below and send it to us by text or email.";
   $('summary').textContent = text;
   $('done').style.display = 'block';
   $('done').scrollIntoView({block:'nearest'});

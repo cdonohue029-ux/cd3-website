@@ -12,7 +12,7 @@ const CONFIG = {
   phone: "",            // e.g. "(312) 555-0123"
   email: "",            // e.g. "hello@cd3construction.com"
   license: "",          // e.g. "City of Chicago GC license #TGC000000"
-  formEndpoint: ""      // e.g. a Formspree URL, so the form emails you
+  formEndpoint: "/"     // "/" sends requests to Netlify Forms. Leave as is.
 };
 
 // ===== "WHAT WE BUILD" (How we bid page) =====
