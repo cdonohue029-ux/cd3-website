@@ -22,3 +22,6 @@ Page headlines and the About us / About the owner paragraphs are in **index.html
 ## Photos
 Upload a photo into the **img** folder (Add file > Upload files). Use a simple name like `kitchen-oak-park.jpg`, then use that name (without `.jpg`) in content.js.
 - Owner photo: replace `img/connor.jpg` with a new file of the same name.
+
+## Contact form
+Requests from "Get a free site visit" go to Netlify: open the project, then Forms > site-visit. Email alerts are set under Form notifications.
