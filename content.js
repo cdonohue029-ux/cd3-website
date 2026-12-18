@@ -1,5 +1,5 @@
 // ============================================================
-//  CD3 CONSTRUCTION WEBSITE: EDITABLE CONTENT
+//  CD3 CONSTRUCTION & RENOVATION WEBSITE: EDITABLE CONTENT
 //  Change the text inside the quote marks and save.
 //  Tips: keep every quote mark, comma and bracket in place.
 //  To use an apostrophe inside "double quotes", just type it: "We'll".
@@ -89,7 +89,7 @@ const faqs = [
   ["Is the site visit really free?","Yes. We walk the project, take measurements and send a written bid. No charge and no obligation."],
   ["How soon can you come out?","We call within one business day of your request to set a time, usually within the same week."],
   ["How long until I get a bid?","About a week after the site visit for most projects. Bigger jobs that need an engineer or a designer can take a little longer, and we'll tell you up front."],
-  ["What areas do you work in?","All of Chicagoland: the city plus the suburbs in Cook, DuPage, Lake, Will, Kane and McHenry counties."]]],
+  ["What areas do you work in?","We're based in Bartlett and work across Chicagoland: the city plus the suburbs in Cook, DuPage, Lake, Will, Kane and McHenry counties."]]],
  ["Pricing + payments", [
   ["Why is your bid broken out line by line?","So you can see exactly what you're paying for, compare it fairly, and decide where to spend or save. No single lump-sum number with nothing behind it."],
   ["What is the contingency line?","Older Chicago homes hide surprises behind walls. Contingency is money set aside for those, shown on its own line. If it isn't needed, you don't pay it."],

@@ -1,4 +1,4 @@
-# CD3 Construction website
+# CD3 Construction & Renovation website
 
 ## Quick edits (no coding)
 Open **content.js**, click the pencil icon, change the text inside the quote marks, then click **Commit changes**. The live site updates in about a minute.
@@ -22,6 +22,7 @@ Page headlines and the About us / About the owner paragraphs are in **index.html
 ## Photos
 Upload a photo into the **img** folder (Add file > Upload files). Use a simple name like `kitchen-oak-park.jpg`, then use that name (without `.jpg`) in content.js.
 - Owner photo: replace `img/connor.jpg` with a new file of the same name.
+- Logo: `img/logo-mark.svg` (menu bar), `img/logo-full.svg` (footer). Browser icon: `img/favicon.svg`, `img/favicon-32.png`, `img/apple-touch-icon.png`. Link preview image: `img/social-card.png`.
 
 ## Contact form
 Requests from "Get a free site visit" go to Netlify: open the project, then Forms > site-visit. Email alerts are set under Form notifications.
